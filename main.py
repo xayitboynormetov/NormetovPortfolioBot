@@ -19,11 +19,12 @@ def start(message):
     )
 
     btn1 = types.KeyboardButton("👤 Men haqimda")
-    btn2 = types.KeyboardButton("💻 Ko'nikmalar")
-    btn3 = types.KeyboardButton("📞 Aloqa")
+    btn2 = types.KeyboardButton("💻 Bilimlarim")
+    btn3 = types.KeyboardButton("📂 Loyihalarim")
+    btn4 = types.KeyboardButton("📞 Aloqa")
 
     keyboard.add(btn1, btn2)
-    keyboard.add(btn3)
+    keyboard.add(btn3, btn4)
 
     text = """
 Assalomu alaykum 👋
@@ -58,13 +59,13 @@ def about(message):
 • JavaScript
 • Python
 
-📚 Hozirda frontend va Telegram bot dasturlashni o‘rganmoqda.
+📚 Hozirda frontend va Telegram bot dasturlashni o‘rganmoqdaman.
 """
 
     bot.send_message(message.chat.id, text)
 
 # KONIKMALAR
-@bot.message_handler(func=lambda m: m.text == "💻 Ko'nikmalar")
+@bot.message_handler(func=lambda m: m.text == "💻 Bilimlarim")
 def skills(message):
 
     text = """
@@ -75,6 +76,32 @@ def skills(message):
 ✅ JavaScript
 ✅ Python
 ✅ Telegram Bot
+"""
+
+    bot.send_message(message.chat.id, text)
+
+# LOYIHALAR
+@bot.message_handler(func=lambda m: m.text == "📂 Loyihalarim")
+def projects(message):
+
+    text = """
+📂 Loyihalarim
+
+1️⃣ 🤖 Portfolio Bot
+👤 Men haqimda ma'lumot beradi
+🛠 Python, Telegram Bot API
+
+2️⃣ 🔄 Kirill ↔ Lotin Bot
+🔤 Matnlarni avtomatik o‘giradi
+🛠 Python
+
+3️⃣ 🎬 Kino Bot
+🎥 Kino qidirish va yuborish
+🛠 Aiogram
+
+4️⃣ 🌐 Web App
+📱 Telegram uchun mini web ilova
+🛠 HTML, CSS, JavaScript
 """
 
     bot.send_message(message.chat.id, text)
@@ -96,5 +123,34 @@ xayitboynormetov02@gmail.com
     bot.send_message(message.chat.id, text)
 
 print("Bot ishladi... 🚀")
+
+bot.infinity_polling()
+
+
+@bot.message_handler(func=lambda m: m.text == "Kontact")
+def contact_handrel(message):
+    text = "Aloqa" 
+
+    keybord = types.InlineKeyboardMarkup()
+    btn1 = types.InlineKeyboardButton("Telegram", url = "https://t.me/normetov_392")
+    keybord.add(btn1)
+
+    bot.send_message(message.chat.id, text, reply_markup=keybord)
+
+
+
+# @bot.message_handler(func=lambda m: m.text == "💻 Bilimlarim")
+# def skills_handrel(message):
+#         text = """
+# 🛠 Mening ko‘nikmalarim:
+
+# ✅ HTML
+# ✅ CSS
+# ✅ JavaScript
+# ✅ Python
+# ✅ Telegram Bot
+# """
+#         bot.send_message(message.chat.id, text)
+
 
 bot.infinity_polling()
