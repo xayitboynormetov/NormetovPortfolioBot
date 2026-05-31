@@ -64,12 +64,12 @@ def about(message):
 
     bot.send_message(message.chat.id, text)
 
-# KONIKMALAR
+# BILIMLAR
 @bot.message_handler(func=lambda m: m.text == "💻 Bilimlarim")
 def skills(message):
 
     text = """
-🛠 Mening ko‘nikmalarim:
+🛠 Mening bilimlarim:
 
 ✅ HTML
 ✅ CSS
@@ -111,46 +111,39 @@ def projects(message):
 def contact(message):
 
     text = """
-📸 Instagram: normetov.392
-
-📱 Telegram:
-@normetov_392
-
-📧 Gmail:
-xayitboynormetov02@gmail.com
+📞 Men bilan bog‘lanish uchun tugmalardan foydalaning:
 """
 
-    bot.send_message(message.chat.id, text)
+    # INLINE KEYBOARD
+    keyboard = types.InlineKeyboardMarkup(row_width=2)
+
+    btn1 = types.InlineKeyboardButton(
+        "📱 Telegram",
+        url="https://t.me/normetov_392"
+    )
+
+    btn2 = types.InlineKeyboardButton(
+        "📸 Instagram",
+        url="https://instagram.com/normetov.392"
+    )
+
+    btn3 = types.InlineKeyboardButton(
+        "📧 Gmail",
+        url="mailto:xayitboynormetov02@gmail.com"
+    )
+
+    keyboard.add(btn1, btn2)
+    keyboard.add(btn3)
+
+    bot.send_message(
+        message.chat.id,
+        text,
+        reply_markup=keyboard
+    )
 
 print("Bot ishladi... 🚀")
 
-bot.infinity_polling()
 
-
-@bot.message_handler(func=lambda m: m.text == "Kontact")
-def contact_handrel(message):
-    text = "Aloqa" 
-
-    keybord = types.InlineKeyboardMarkup()
-    btn1 = types.InlineKeyboardButton("Telegram", url = "https://t.me/normetov_392")
-    keybord.add(btn1)
-
-    bot.send_message(message.chat.id, text, reply_markup=keybord)
-
-
-
-# @bot.message_handler(func=lambda m: m.text == "💻 Bilimlarim")
-# def skills_handrel(message):
-#         text = """
-# 🛠 Mening ko‘nikmalarim:
-
-# ✅ HTML
-# ✅ CSS
-# ✅ JavaScript
-# ✅ Python
-# ✅ Telegram Bot
-# """
-#         bot.send_message(message.chat.id, text)
-
-
-bot.infinity_polling()
+bot.infinity_polling(
+    skip_pending=True
+)
